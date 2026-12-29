@@ -1,0 +1,6 @@
+name = "MiraAlbanes"
+version = "0.1.0"
+defaultTargets = ["MiraAlbanes", "MiraAlbanes.Audit"]
+
+[[lean_lib]]
+name = "MiraAlbanes"
