@@ -1,8 +1,21 @@
 # Hermitian-Gauge Realizability, Exact Obstructions, and Real Stability for Mira-Albanés's Cycle-Matching Polynomial
 
-This repository contains the manuscript (`paper.tex`, `paper.pdf`) and a standalone, zero-dependency **Lean 4.16.0** formalization (`lean/`) addressing Jhon Jader Mira-Albanés's open real-rootedness conjecture (`arXiv:2612.29742`, December 2026) for the averaged skew-symmetric characteristic polynomial
+This repository contains the manuscript (`paper.tex`, `paper.pdf`) and a standalone, zero-dependency **Lean 4.16.0** formalization (`lean/`) studying Jhon Jader Mira-Albanés's averaged skew-symmetric characteristic polynomial (`arXiv:2612.29742`, December 2026)
 $$\overline{P}_G(x) := \frac{1}{n!}\sum_{\lambda \in S_n} \det(xI_n + iB_\lambda)$$
 and its multivariate weighted generalization $\overline{P}_{G,\mathbf{w}}(\mathbf{x})$.
+
+## Relation to Independent Work
+
+Two independent GitHub works address Mira-Albanés's Conjecture 6.6 and Remark 6.7:
+- **`Caleshu/math-conjectures`** (`ResearchNotes/AverageMatchingRealRooted.md`, Dec 2026) proves Mira-Albanés's Conjecture 6.6—real-rootedness and multivariate real stability of $\overline{P}_{G,\mathbf{w}}(\mathbf{x})$ for **all** finite simple graphs—via a block-selection transversal-averaging lemma.
+- **`mihai14feb/mira-albanes-remark-6-7`** (2026) disproves Mira-Albanés's Remark 6.7 (existence of a real skew-symmetric matrix with exact edge support) via a 96-vertex unicyclic graph verified in Lean 4, and states a characterization for multivariate diagonal realization.
+
+Our distinct, non-overlapping contributions in this paper are:
+1. the explicit **single-Hermitian gauge construction** with concrete phase angles $\theta_{2k} = \arccos(c_{2k})$ and the **sharp algebraic coboundary obstruction** $(z-xy)^2 \le \frac{1}{9} < \frac{64}{81} \le (1-x^2)(1-y^2)$ characterizing single-Hermitian diagonal realizability across all weighted bipartite graphs;
+2. the elementary **Rolle convex-interpolation proof** for all generalized theta graphs $\Theta_{s,p}$ and intersecting equi-length even-cycle graphs;
+3. the explicit closed-form **$C_4$-book cubic** $H_m(v) = 15v^3 - 30mv^2 + (15m^2 - 40m)v + 13m(m-1)$ with universal three-point sign-alternation proof for all $m \ge 1$;
+4. **sharp cycle-weight real-rootedness intervals** $[-2,2]$ on $C_{2k}$ and $[-1,2]$ on $K_4$; and
+5. a **standalone zero-dependency Lean 4.16.0 formalization** (9 audited theorems).
 
 ## Main Mathematical Results
 
@@ -18,8 +31,8 @@ and its multivariate weighted generalization $\overline{P}_{G,\mathbf{w}}(\mathb
    - **All generalized theta graphs $\Theta_{s,p}$ ($s \ge 2, p \ge 2$)** (including $K_{2,p}$) and **intersecting equi-length even-cycle graphs** via a Rolle Convex-Interpolation Lemma handling arbitrary root multiplicities.
    - **All $C_4$-books $B_m$ ($m \ge 1$)** (containing both $C_4$ and $C_6$ cycles), via the exact factorization $\overline{P}_{B_m}(x) = \frac{1}{15}(x^2-1)^{m-2} H_m(x^2-1)$ and strict sign alternations at $v = -1, 0, m, +\infty$.
 
-4. **Theorem 4 (Sharp Cycle-Weight Thresholds & Multivariate Real-Stability Conjecture):**
-   Establishes exact real-rootedness intervals $w \in [-2,2]$ on $C_{2k}$ ($k \ge 2$) and $w \in [-1,2]$ on $K_4$ (with $w_4 = -2/3$ strictly interior), and formulates the stronger Multivariate Real-Stability Conjecture supported by $15{,}000/15{,}000$ passing directional-slice tests across $C_4, K_4, K_{2,3}, K_{3,3}, K_5, K_6, B_2, Q_3$.
+4. **Theorem 4 (Sharp Cycle-Weight Thresholds & Independent Multivariate Stability Verification):**
+   Establishes exact real-rootedness intervals $w \in [-2,2]$ on $C_{2k}$ ($k \ge 2$) and $w \in [-1,2]$ on $K_4$ (with $w_4 = -2/3$ strictly interior), discusses the full resolution of multivariate real stability via block-selection transversal averaging in `Caleshu/math-conjectures`, and provides independent verification across $15{,}000/15{,}000$ passing directional-slice tests on $C_4, K_4, K_{2,3}, K_{3,3}, K_5, K_6, B_2, Q_3$.
 
 ## Lean 4.16.0 Formalization (`lean/`)
 

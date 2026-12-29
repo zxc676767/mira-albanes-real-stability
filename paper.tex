@@ -54,9 +54,9 @@ For a simple graph $G=(V,E)$ on $n$ vertices, Mira-Alban\'es (\texttt{arXiv:2612
 \[
 \Pbar_G(x) := \frac{1}{n!}\sum_{\lambda \in S_n} \det(xI_n + iB_\lambda),
 \]
-where $B_\lambda$ is the skew-symmetric adjacency matrix oriented from smaller to larger vertex label under $\lambda$, proved that $\Pbar_G(x)$ coincides with Farrell's cycle-matching polynomial with edge weight $-1$, odd-cycle weight $0$, and even-cycle weight $w_{2k} = -2c_{2k} = -2|[x^{2k-1}]\tanh(x)|$ ($k \ge 2$), and conjectured that $\Pbar_G(x)$ is real-rooted for every simple graph $G$.
+where $B_\lambda$ is the skew-symmetric adjacency matrix oriented from smaller to larger vertex label under $\lambda$, proved that $\Pbar_G(x)$ coincides with Farrell's cycle-matching polynomial with edge weight $-1$, odd-cycle weight $0$, and even-cycle weight $w_{2k} = -2c_{2k} = -2|[x^{2k-1}]\tanh(x)|$ ($k \ge 2$), and conjectured (Conjecture~6.6) that $\Pbar_G(x)$ is real-rooted for every simple graph $G$. While both univariate real-rootedness and multivariate real stability for all finite simple graphs have recently been established independently in \nolinkurl{Caleshu/math-conjectures} via block-selection transversal averaging (and Mira-Alban\'es's Remark~6.7 on real skew-symmetric edge-supported realizations has been independently refuted in \nolinkurl{mihai14feb/mira-albanes-remark-6-7}), the exact boundary of single-Hermitian determinantal realizability, explicit closed-form factorizations, and sharp cycle-weight thresholds remain of independent structural interest.
 
-We establish four main results addressing this conjecture and its multivariate weighted generalization $\Pbar_{G,\mathbf{w}}(\mathbf{x})$. First, we prove that $0 < c_{2k+2} \le \frac{4}{\pi^2}c_{2k} < c_{2k} \le \frac{1}{3}$ for all $k \ge 2$ and construct an explicit single-matrix Hermitian-gauge realization $\Pbar_{G,\mathbf{w}}(\mathbf{x}) = \det(\diag(\mathbf{x}) + H_{G,\mathbf{w}})$ for every weighted cactus graph $G$, proving multivariate real stability and univariate real-rootedness for all cactus graphs. Second, we prove a sharp converse for bipartite graphs: a weighted bipartite graph admits a single Hermitian determinantal realization $\det(\diag(\mathbf{x})+H)=\Pbar_{G,\mathbf{w}}(\mathbf{x})$ \emph{if and only if} $G$ is a cactus graph, because every bipartite non-cactus contains an induced theta subgraph whose cycle holonomies violate the algebraic bound $(z-xy)^2 \le \frac{1}{9} < \frac{64}{81} \le (1-x^2)(1-y^2)$. Third, moving beyond Hermitian realizability, we prove real-rootedness of $\Pbar_G(x)$ for four infinite non-cactus families: complete graphs $K_n$ (with explicit roots $\cot(\frac{(2j-1)\pi}{2n})$), all generalized theta graphs $\Theta_{s,p}$ ($s,p \ge 2$) and intersecting equi-length even-cycle graphs via a Rolle convex-interpolation lemma, and all $C_4$-books $B_m$ ($m \ge 1$) exhibiting mixed $C_4$ and $C_6$ cycles. Fourth, we determine sharp cycle-weight real-rootedness intervals on $C_{2k}$ ($[-2,2]$) and $K_4$ ($[-1,2]$), formulate the stronger Multivariate Real-Stability Conjecture supported by $15{,}000$ directional-slice tests, and provide a standalone zero-dependency Lean~4.16.0 formalization certifying the algebraic core, obstructions, recurrences, book sign changes, and exact root-bracketing certificates.
+We establish four main results for $\Pbar_G(x)$ and its multivariate weighted generalization $\Pbar_{G,\mathbf{w}}(\mathbf{x})$. First, we prove that $0 < c_{2k+2} \le \frac{4}{\pi^2}c_{2k} < c_{2k} \le \frac{1}{3}$ for all $k \ge 2$ and construct an explicit single-matrix Hermitian-gauge realization $\Pbar_{G,\mathbf{w}}(\mathbf{x}) = \det(\diag(\mathbf{x}) + H_{G,\mathbf{w}})$ with concrete phase angles $\theta_{2k} = \arccos(c_{2k})$ for every weighted cactus graph $G$, yielding a direct proof of multivariate real stability and univariate real-rootedness for all cactus graphs. Second, we prove a sharp converse for bipartite graphs: a weighted bipartite graph admits a single Hermitian determinantal realization $\det(\diag(\mathbf{x})+H)=\Pbar_{G,\mathbf{w}}(\mathbf{x})$ \emph{if and only if} $G$ is a cactus graph, because every bipartite non-cactus contains an induced theta subgraph whose cycle holonomies violate the algebraic coboundary obstruction $(z-xy)^2 \le \frac{1}{9} < \frac{64}{81} \le (1-x^2)(1-y^2)$. Third, moving beyond Hermitian realizability, we give elementary proofs of real-rootedness and explicit formulas for four infinite non-cactus families: complete graphs $K_n$ (with explicit roots $\cot(\frac{(2j-1)\pi}{2n})$), all generalized theta graphs $\Theta_{s,p}$ ($s,p \ge 2$) and intersecting equi-length even-cycle graphs via a Rolle convex-interpolation lemma, and all $C_4$-books $B_m$ ($m \ge 1$) via the explicit closed-form cubic $H_m(v) = 15v^3 - 30mv^2 + (15m^2 - 40m)v + 13m(m-1)$ with universal sign alternation. Fourth, we determine sharp cycle-weight real-rootedness intervals on $C_{2k}$ ($[-2,2]$) and $K_4$ ($[-1,2]$), verify multivariate real stability independently across $15{,}000$ directional-slice tests, and provide a standalone zero-dependency Lean~4.16.0 formalization (9~audited theorems) certifying the algebraic core, obstructions, recurrences, book sign changes, and exact root-bracketing certificates.
 \end{abstract}
 
 \section{Introduction and Main Results}
@@ -85,13 +85,16 @@ w_{2k} = -2c_{2k}, \qquad c_{2k} := \bigl|[x^{2k-1}]\tanh(x)\bigr| = \frac{2^{2k
 \end{equation}
 yielding $w_4 = -\frac{2}{3}$, $w_6 = -\frac{4}{15}$, $w_8 = -\frac{34}{315}$, $w_{10} = -\frac{124}{2835}$, and conjectured that $\Pbar_G(x)$ is real-rooted for every simple graph $G$.
 
-In this paper, we study the conjecture through a multivariate weighted lens. For positive edge weights $\mathbf{w} = (w_e)_{e\in E} \in (0,\infty)^E$ and vertex indeterminates $\mathbf{x}=(x_v)_{v\in V}$, let $B_{\lambda,\mathbf{w}}$ be the weighted skew-symmetric matrix with $(B_{\lambda,\mathbf{w}})_{uv} = \pm\sqrt{w_{uv}}$ according to the sign of $\lambda(v)-\lambda(u)$, and define
+In this paper, we study $\Pbar_G(x)$ and its multivariate weighted generalization through explicit Hermitian-gauge realizations, exact algebraic obstructions, closed-form non-cactus families, and sharp cycle-weight windows. For positive edge weights $\mathbf{w} = (w_e)_{e\in E} \in (0,\infty)^E$ and vertex indeterminates $\mathbf{x}=(x_v)_{v\in V}$, let $B_{\lambda,\mathbf{w}}$ be the weighted skew-symmetric matrix with $(B_{\lambda,\mathbf{w}})_{uv} = \pm\sqrt{w_{uv}}$ according to the sign of $\lambda(v)-\lambda(u)$, and define
 \begin{equation}\label{eq:pbar-multi}
 \Pbar_{G,\mathbf{w}}(\mathbf{x}) := \frac{1}{n!}\sum_{\lambda \in S_n} \det\bigl(\diag(\mathbf{x}) + iB_{\lambda,\mathbf{w}}\bigr).
 \end{equation}
 Recall that a polynomial $P \in \R[x_1,\dots,x_n]$ is \emph{real stable}~\cite{BorceaBranden2009,Wagner2011} if $P(z_1,\dots,z_n) \neq 0$ whenever $(z_1,\dots,z_n) \in \HH^n$, where $\HH := \{z \in \C : \impart(z) > 0\}$. A univariate real polynomial is real stable if and only if all its roots are real.
 
-Our first main theorem settles the conjecture—and its multivariate real-stability strengthening—for all weighted \emph{cactus graphs} (graphs in which every edge belongs to at most one simple cycle, encompassing all forests, unicyclic graphs, and block-cactus graphs).
+\paragraph{Independent developments and distinct contributions.}
+Two independent works have recently addressed Mira-Alban\'es's Conjecture~6.6 and Remark~6.7. First, \cite{Caleshu2026} (\nolinkurl{Caleshu/math-conjectures}) proves Mira-Alban\'es's Conjecture~6.6—establishing both univariate real-rootedness and full multivariate real stability of $\Pbar_{G,\mathbf{w}}(\mathbf{x})$ for \emph{all} finite simple graphs—via a block-selection transversal-averaging lemma. Second, \cite{Mihai2026} (\nolinkurl{mihai14feb/mira-albanes-remark-6-7}) disproves Mira-Alban\'es's Remark~6.7 (asking for a single real skew-symmetric matrix with exact edge support) via a $96$-vertex unicyclic graph verified in Lean~4, and states a characterization for multivariate diagonal realization. The distinct, non-overlapping contributions of the present work are: (i)~the explicit single-Hermitian gauge construction with concrete phase angles $\theta_{2k} = \arccos(c_{2k})$ and the sharp algebraic coboundary obstruction $(z-xy)^2 \le \frac{1}{9} < \frac{64}{81} \le (1-x^2)(1-y^2)$ characterizing single-Hermitian diagonal realizability across all weighted bipartite graphs; (ii)~the elementary Rolle convex-interpolation proof for all generalized theta graphs $\Theta_{s,p}$ and intersecting equi-length even-cycle graphs; (iii)~the explicit closed-form $C_4$-book cubic $H_m(v) = 15v^3 - 30mv^2 + (15m^2 - 40m)v + 13m(m-1)$ with universal three-point sign alternation for all $m \ge 1$; (iv)~sharp cycle-weight real-rootedness intervals $[-2,2]$ on $C_{2k}$ and $[-1,2]$ on $K_4$; and (v)~a standalone zero-dependency Lean~4.16.0 formalization (9~audited theorems).
+
+Our first main theorem provides an explicit single-Hermitian gauge realization—directly proving multivariate real stability—for all weighted \emph{cactus graphs} (graphs in which every edge belongs to at most one simple cycle, encompassing all forests, unicyclic graphs, and block-cactus graphs).
 
 \begin{theorem}[Universal Hermitian-Gauge Realization for Weighted Cactus Graphs]\label{thm:cactus}
 For every $k \ge 2$, the tangent-number coefficients $c_{2k}$ satisfy
@@ -115,7 +118,7 @@ Let $G=(V,E)$ be a simple bipartite graph with positive edge weights $\mathbf{w}
 as polynomials in $\mathbf{x}$ if and only if $G$ is a cactus graph. More generally, no weighted graph $(G,\mathbf{w})$ containing an induced theta subgraph $\Theta(a,b,c)$ with $a \equiv b \equiv c \pmod 2$ (such as $K_{2,3}$, $K_{3,3}$, $Q_3$, or any $C_4$-book $B_m$ with $m \ge 2$) admits such a Hermitian realization.
 \end{theorem}
 
-Theorem~\ref{thm:obstruction} explains why proving Mira-Alban\'es's conjecture beyond cycle rank $1$ genuinely requires non-Hermitian techniques: already at $5$ vertices and cycle rank $2$ ($K_{2,3}$), no single Hermitian matrix with vertex indeterminates on the diagonal can reproduce $\Pbar_G(\mathbf{x})$. Our third theorem breaks past both the Hermitian-realizability barrier and uniform cycle length, establishing real-rootedness for four infinite families of non-cactus graphs.
+Theorem~\ref{thm:obstruction} pinpoints why single-matrix determinantal realizations cannot by themselves cover all graphs: already at $5$ vertices and cycle rank $2$ ($K_{2,3}$), no single Hermitian matrix with vertex indeterminates on the diagonal can reproduce $\Pbar_G(\mathbf{x})$. (Complementing this, \cite{Mihai2026} independently refutes Mira-Alban\'es's Remark~6.7 on single \emph{real skew-symmetric} edge-supported realizations via a Lean-verified $96$-vertex unicyclic graph and states a characterization for multivariate diagonal realization.) Our third theorem moves past both the Hermitian-realizability barrier and uniform cycle length, giving elementary real-rootedness proofs and explicit spectral formulas for four infinite families of non-cactus graphs.
 
 \begin{theorem}[Real-Rootedness Beyond Hermitian Realizability]\label{thm:beyond}
 The polynomial $\Pbar_G(x)$ is real-rooted for every graph $G$ in each of the following infinite families:
@@ -131,7 +134,7 @@ where $H_m(v) = 15v^3 - 30mv^2 + (15m^2 - 40m)v + 13m(m-1)$ has three distinct r
 \end{enumerate}
 \end{theorem}
 
-Finally, we investigate how tightly the even-cycle weights $w_{2k} = -2c_{2k}$ sit inside the space of real-rootedness-preserving weights, and we present strong evidence for multivariate real stability across non-cactus graphs.
+Finally, we investigate how tightly the even-cycle weights $w_{2k} = -2c_{2k}$ sit inside the space of real-rootedness-preserving weights, and we provide independent explicit polynomials, Lean-verified root brackets, and directional-slice numerical confirmation of multivariate real stability across non-cactus graphs.
 
 \begin{theorem}[Sharp Cycle-Weight Thresholds]\label{thm:thresholds}
 Let $P_{G,w}(x)$ denote Farrell's cycle-matching polynomial with edge weight $-1$, odd-cycle weight $0$, and even-cycle weight $w \in \R$.
@@ -555,7 +558,7 @@ Because $v_j + 1 > 0$ for each $j \in \{1,2,3\}$, the equation $x^2 - 1 = v_j$ y
 
 \section{Sharp Cycle-Weight Thresholds and Multivariate Real Stability}\label{sec:thresholds}
 
-We now prove Theorem~\ref{thm:thresholds} and present computational evidence for the multivariate strengthening of Mira-Alban\'es's conjecture.
+We now prove Theorem~\ref{thm:thresholds} and report our independent explicit polynomials, Lean-certified root brackets, and directional-slice verification of multivariate real stability across non-cactus graphs.
 
 \begin{proof}[Proof of Theorem~\ref{thm:thresholds}]
 (a) Deleting an edge of $C_{2k}$ yields $\mu(C_{2k},x) = \mu(P_{2k},x) - \mu(P_{2k-2},x)$. Since $\mu(P_m, 2\cos\theta) = U_m(\cos\theta) = \frac{\sin((m+1)\theta)}{\sin\theta}$, we obtain $\mu(C_{2k}, 2\cos\theta) = 2\cos(2k\theta) = 2T_{2k}(\cos\theta)$, whence $P_{C_{2k},w}(x) = 2T_{2k}(x/2) + w$. If $w \in [-2,2]$, write $w = -2\cos\alpha$ with $\alpha \in [0,\pi]$; for $\alpha \in (0,\pi)$, the $2k$ solutions $\theta = \frac{\pm\alpha + 2\pi j}{2k} \in (0,\pi)$ give $2k$ distinct real roots $x = 2\cos\theta \in (-2,2)$, and by continuity $w=\pm 2$ also has $2k$ real roots (with double roots). Conversely, if $w > 2$, then $2T_{2k}(x/2) + w \ge w - 2 > 0$ for $|x| \le 2$ and $2T_{2k}(x/2) + w > 4$ for $|x| > 2$, giving zero real roots. If $w < -2$, then $2T_{2k}(x/2) + w \le 2 + w < 0$ for $|x| \le 2$, while $2T_{2k}(x/2) = 2\cosh(2k\arcosh(|x|/2))$ is strictly increasing in $|x|$ on $[2,\infty)$, yielding exactly two real roots—strictly fewer than $2k \ge 4$.
@@ -567,13 +570,13 @@ P_{K_4,w}(x) = x^4 - 6x^2 + 3 + 3w.
 Substituting $u = x^2$, $P_{K_4,w}(x)$ has four real roots (counted with multiplicity) if and only if the quadratic $g(u) := u^2 - 6u + (3+3w)$ has two nonnegative real roots. Since the sum of its roots is $6 > 0$, this holds if and only if both its discriminant $\Delta = 36 - 4(3+3w) = 24 - 12w$ and its constant term $3 + 3w$ are nonnegative, i.e., $-1 \le w \le 2$. Clearly $w_4 = -2/3 \in (-1,2)$.
 \end{proof}
 
-Theorem~\ref{thm:cactus} proves that $\Pbar_{G,\mathbf{w}}(\mathbf{x})$ is multivariately real stable for every weighted cactus graph, while Theorem~\ref{thm:obstruction} shows that single-Hermitian determinantal representations fail for all non-cactus bipartite graphs. Remarkably, numerical evidence strongly suggests that multivariate real stability itself continues to hold for \emph{all} simple graphs. Recall that by the Borcea--Br\"and\'en directional characterization~\cite{BorceaBranden2009}, a polynomial $P \in \R[x_1,\dots,x_n]$ is real stable if and only if for every $\mathbf{a} \in \R^n$ and $\mathbf{b} \in (0,\infty)^n$, the univariate slice $t \mapsto P(\mathbf{a} + t\mathbf{b})$ is real-rooted.
+Theorem~\ref{thm:cactus} proves directly that $\Pbar_{G,\mathbf{w}}(\mathbf{x})$ is multivariately real stable for every weighted cactus graph via an explicit single Hermitian matrix, while Theorem~\ref{thm:obstruction} shows that single-Hermitian determinantal representations fail for all non-cactus bipartite graphs (complementing \cite{Mihai2026} on single-matrix realizability and Remark~6.7). Remarkably, multivariate real stability itself holds without restriction on the graph: as proved recently in \cite{Caleshu2026} via a block-selection transversal-averaging lemma, $\Pbar_{G,\mathbf{w}}(\mathbf{x})$ is multivariately real stable for \emph{every} finite simple graph $G=(V,E)$ and positive edge-weight vector $\mathbf{w} \in (0,\infty)^E$ (settling Mira-Alban\'es's Conjecture~6.6 in full generality). Recall that by the Borcea--Br\"and\'en directional characterization~\cite{BorceaBranden2009}, a polynomial $P \in \R[x_1,\dots,x_n]$ is real stable if and only if for every $\mathbf{a} \in \R^n$ and $\mathbf{b} \in (0,\infty)^n$, the univariate slice $t \mapsto P(\mathbf{a} + t\mathbf{b})$ is real-rooted.
 
-\begin{conjecture}[Multivariate Real-Stability Conjecture]\label{conj:multi-stable}
-For every simple graph $G=(V,E)$ and every positive edge-weight vector $\mathbf{w} \in (0,\infty)^E$, the multivariate averaged characteristic polynomial $\Pbar_{G,\mathbf{w}}(\mathbf{x})$ is real stable.
-\end{conjecture}
+\begin{remark}[Resolution of Multivariate Real Stability and Independent Slice Verification]\label{rem:multi-stable}
+For every simple graph $G=(V,E)$ and positive edge weights $\mathbf{w} \in (0,\infty)^E$, multivariate real stability of $\Pbar_{G,\mathbf{w}}(\mathbf{x})$ is established in full generality by \cite{Caleshu2026} through block-selection transversal averaging, whereas Theorems~\ref{thm:cactus}--\ref{thm:obstruction} delineate the exact boundary where this stability admits a single-Hermitian determinantal certificate $\det(\diag(\mathbf{x})+H)$. Table~\ref{tab:evidence} provides independent explicit polynomials $\Pbar_G(x)$, Lean-verified integer root-bracketing witnesses in $u=x^2$, and $15{,}000$ directional-slice checks confirming real stability across $8$ benchmark graphs (including $7$ non-cactus graphs outside the single-Hermitian regime).
+\end{remark}
 
-Table~\ref{tab:evidence} summarizes exact polynomials $\Pbar_G(x)$, exact integer root-bracketing witnesses in $u = x^2$ (formally verified in Lean~4.16.0), and directional-slice real-stability experiments across $8$ benchmark graphs (including $7$ non-cactus graphs beyond the scope of Theorem~\ref{thm:cactus}). Across $15{,}000$ independent random directional slices $t \mapsto \Pbar_G(\mathbf{a}+t\mathbf{b})$ solved to double-precision convergence via Durand--Kerner iteration, every single slice was real-rooted with maximum root imaginary part at most $4.29 \times 10^{-27}$.
+Table~\ref{tab:evidence} summarizes these exact polynomials $\Pbar_G(x)$, exact integer root-bracketing witnesses in $u = x^2$ (formally verified in Lean~4.16.0), and directional-slice real-stability experiments across the $8$ benchmark graphs. Across $15{,}000$ independent random directional slices $t \mapsto \Pbar_G(\mathbf{a}+t\mathbf{b})$ solved to double-precision convergence via Durand--Kerner iteration, every single slice was real-rooted with maximum root imaginary part at most $4.29 \times 10^{-27}$.
 
 \begin{table}[ht]
 \centering
@@ -634,6 +637,11 @@ J.~Borcea and P.~Br\"and\'en,
 \emph{The Lee--Yang and P\'olya--Schur programs. I. Linear operators preserving stability},
 Invent.\ Math.\ \textbf{177} (2009), 541--569.
 
+\bibitem{Caleshu2026}
+Caleshu,
+\emph{Average matching polynomial real-rootedness and multivariate real stability},
+GitHub repository \nolinkurl{Caleshu/math-conjectures}, note \texttt{ResearchNotes/\allowbreak AverageMatching\-RealRooted.md}, December 2026.
+
 \bibitem{Farrell1979}
 E.~J.~Farrell,
 \emph{An introduction to matching polynomials},
@@ -653,6 +661,11 @@ Comm.\ Math.\ Phys.\ \textbf{25} (1972), 190--232.
 A.~W.~Marcus, D.~A.~Spielman, and N.~Srivastava,
 \emph{Interlacing families I: Bipartite Ramanujan graphs of all degrees},
 Ann.\ of Math.\ \textbf{182} (2015), 307--325.
+
+\bibitem{Mihai2026}
+mihai14feb,
+\emph{Refutation of Mira-Alban\'es Remark 6.7 and diagonal realization},
+GitHub repository \nolinkurl{mihai14feb/mira-albanes-remark-6-7}, 2026.
 
 \bibitem{MiraAlbanes2026}
 J.~J.~Mira-Alban\'es,
